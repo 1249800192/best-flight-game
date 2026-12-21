@@ -3,7 +3,7 @@
 // (/output in the grader, MAKEFUN_OUTPUT_DIR elsewhere) and writes
 // dossier.json with the vendored make.fun library, unchanged from the kit.
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -14,8 +14,19 @@ const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
-if (existsSync(join(here, 'screenshots'))) {
-  cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
+const shotsDir = join(here, 'screenshots');
+const shotFiles = existsSync(shotsDir)
+  ? readdirSync(shotsDir).filter((name) => /\.(png|jpe?g)$/i.test(name))
+  : [];
+if (shotFiles.length > 0) {
+  cpSync(shotsDir, join(out, 'screenshots'), { recursive: true });
+} else {
+  // Fallback for hosts that cannot store the binary screenshots directly:
+  // screenshots-data.json carries the same JPEG renders base64-encoded.
+  const data = JSON.parse(readFileSync(join(here, 'screenshots-data.json'), 'utf8'));
+  for (const [name, b64] of Object.entries(data)) {
+    writeFileSync(join(out, 'screenshots', name), Buffer.from(b64, 'base64'));
+  }
 }
 
 const caps = {

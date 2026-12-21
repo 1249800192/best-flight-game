@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Lantern Coast Patrol — a flight game</title>
+<meta name="description" content="Fly the mail plane through sky rings over a lantern-lit coast, collect lanterns, brave the storm line and land before the fuel runs dry.">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #101c2e; }
+  #game { display: block; touch-action: none; cursor: crosshair; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Lantern Coast Patrol flight game"></canvas>
+<p class="sr-only">Controls: arrow keys or WASD pitch and bank, Shift and Control for throttle, mouse steers, touch and drag steers on touch screens, P pauses, M mutes.</p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
